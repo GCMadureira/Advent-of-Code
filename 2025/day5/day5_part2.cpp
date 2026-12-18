@@ -21,8 +21,7 @@ int main() {
 
 
     pair ranges[1000];
-    char buffer[50];
-    long long result = 0, first, second, test;
+    long long result = 0, first, second;
     int ranges_size = 0;
     while(fscanf(input, "%lld-%lld", &first, &second) == 2) {
         ranges[ranges_size++] = {first, second};

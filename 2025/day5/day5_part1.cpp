@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 
 typedef struct {
     long long first, second;
@@ -14,22 +13,22 @@ int main() {
 
 
     pair ranges[1000];
-    char buffer[50];
-    long long result = 0, first, second, test;
+    long long result = 0, first, second;
     int ranges_size = 0;
     while(fscanf(input, "%lld-%lld", &first, &second) == 2) {
         ranges[ranges_size++] = {first, second};
     }
 
     //sorting the ingredients and then iterating through the ranges once is probably more efficient, O(nlog(n) + s) vs O(n*s), im lazy tho
-    while(fscanf(input, "%lld", &test) == 1) {
+    do {
+        // the first number will come in first due to fscanf's behaviour, so reutilize it and use a do...while
         for(int i = 0; i < ranges_size; ++i) {
-            if(ranges[i].first <= test && test <= ranges[i].second) {
+            if(ranges[i].first <= first && first <= ranges[i].second) {
                 ++result;
                 break;
             }
         }
-    }
+    } while(fscanf(input, "%lld", &first) == 1);
     
     printf("Result is: %lld\n", result);
     fclose(input);

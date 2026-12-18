@@ -24,9 +24,6 @@ int main() {
     for(int index = 0; index < line_size; ++index) {
         if(problems[0][index] == problems[1][index] && problems[1][index] == problems[2][index] && problems[2][index] == problems[3][index] && problems[3][index] == ' ') continue;
         if(problems[4][index] != ' ') {
-            if(operation == '+') printf("Added %lld\n\n", acc);
-            else if(operation == '*') printf("Multed %lld\n\n", acc);
-
             operation = problems[4][index];
             result += acc;
 
@@ -37,7 +34,6 @@ int main() {
         //setup the number string and transform into a long long
         for(int i = 0; i < 4; ++i) number[i] = problems[i][index];
         sscanf(number, "%lld", &temp);
-        printf("number: %lld\n", temp);
 
         if(operation == '+') acc += temp;
         else if(operation == '*') acc *= temp;

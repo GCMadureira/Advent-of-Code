@@ -3,8 +3,8 @@
 #include <string.h>
 using namespace std;
 
-#define LINE_SIZE 139
-#define NUM_LINES 139
+#define LINE_SIZE 136
+#define NUM_LINES 136
 
 int reachable(char* matrix, int line, int column) {
     int pos = line * (LINE_SIZE + 2) + column;
